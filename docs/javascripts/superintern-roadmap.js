@@ -2,7 +2,7 @@
    Renders live countdowns on the Release & Hardfork Roadmap: every
    [data-si-countdown] element carries an ISO-8601 activation time and is
    rewritten to the time remaining, so the static page never goes stale
-   between syncs. */
+   between syncs. Also runs the client filter on All announcements. */
 (function () {
   "use strict";
   function render() {
@@ -26,10 +26,44 @@
       node.textContent = text;
     }
   }
-  render();
+  // "All announcements" client filter: the buttons ship hidden so the page
+  // is a plain full list without JavaScript.
+  function setupFilters() {
+    var bars = document.querySelectorAll(".si-filter[hidden]");
+    for (var i = 0; i < bars.length; i++) bars[i].hidden = false;
+  }
+  function applyFilter(button) {
+    var root = button.closest(".si-archive");
+    if (!root) return;
+    var value = button.getAttribute("data-si-filter");
+    var buttons = root.querySelectorAll("[data-si-filter]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", buttons[i] === button ? "true" : "false");
+    }
+    var rows = root.querySelectorAll("li[data-si-client]");
+    for (var j = 0; j < rows.length; j++) {
+      rows[j].hidden = !!value && rows[j].getAttribute("data-si-client") !== value;
+    }
+    var lists = root.querySelectorAll("ul.si-more__list");
+    for (var k = 0; k < lists.length; k++) {
+      var shown = lists[k].querySelector("li:not([hidden])") !== null;
+      lists[k].hidden = !shown;
+      var year = lists[k].previousElementSibling;
+      if (year && year.classList.contains("si-more__year")) year.hidden = !shown;
+    }
+  }
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest && event.target.closest("[data-si-filter]");
+    if (button) applyFilter(button);
+  });
+  function onPage() {
+    render();
+    setupFilters();
+  }
+  onPage();
   setInterval(render, 60 * 1000);
   // Material's instant navigation swaps page content without a full load.
   if (typeof document$ !== "undefined" && document$.subscribe) {
-    document$.subscribe(render);
+    document$.subscribe(onPage);
   }
 })();
