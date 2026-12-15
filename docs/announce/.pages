@@ -2,4 +2,5 @@
 nav:
   - index.md
   - "Roadmap & Releases": roadmap.md
+  - "All announcements": all-announcements.md
   - ...

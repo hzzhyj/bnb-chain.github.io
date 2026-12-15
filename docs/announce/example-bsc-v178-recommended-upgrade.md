@@ -8,7 +8,7 @@ title: "Example: BSC v1.7.8 recommended upgrade"
 
 **Client:** BSC · **Version:** v1.7.8 · **Type:** Release
 
-- Mainnet activation: **2026-12-10 02:30 UTC** (<span data-si-countdown="2026-12-10T02:30:00+00:00"></span>)
+- Mainnet activation: **2026-12-10 02:30 UTC**
 - Testnet activation: **2026-12-03 02:30 UTC**
 
 !!! note "Example announcement"
