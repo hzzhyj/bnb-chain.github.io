@@ -61,10 +61,15 @@ nav:
   - Home: index.md
   - Announcements:
     - Announcements: ./announce/index.md
+    # >>> SuperIntern announcements nav (generated — edits are overwritten) >>>
+    - "Roadmap & Releases": "./announce/roadmap.md"
+    - "All announcements": "./announce/all-announcements.md"
+    - "Example: BSC v1.7.8 recommended upgrade": "./announce/example-bsc-v178-recommended-upgrade.md"
+    # <<< SuperIntern announcements nav <<<
     - Upcoming:
-      - Pasteur Hardfork(BSC): ./announce/pasteur-bsc.md
       - Token Recovery Tool Sunset — Phase 3 (Self-Service): ./announce/token-recovery-sunset-phase3.md
     - Passed:
+      - Pasteur Hardfork(BSC): ./announce/pasteur-bsc.md
       - Token Recovery Tool Sunset — Phase 2: ./announce/token-recovery-sunset-phase2.md
       - Token Recovery Tool Sunset Plan: ./announce/token-recovery-sunset-plan.md
       - Fjord Hardfork(opBNB): ./announce/fjord-opbnb.md
